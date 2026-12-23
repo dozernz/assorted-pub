@@ -6,3 +6,19 @@ export LESS="IR"
 #tab completion colorise
 bind 'set colored-completion-prefix on'
 bind 'set colored-stats on'
+
+###############################################################################
+## Cloudflare Warp tunnel in PS1
+# >>> warp prompt marker >>>
+# Shows [warp] at the start of the prompt only while Cloudflare WARP's tunnel
+# interface exists (warp-svc connected). Checked on every prompt without forking.
+__WARP_BASE_PS1=$PS1
+__warp_ps1() {
+  if [ -d /sys/class/net/CloudflareWARP ]; then
+    PS1='\[\e[01;33m\][warp]\[\e[00m\] '"$__WARP_BASE_PS1"
+  else
+    PS1=$__WARP_BASE_PS1
+  fi
+}
+PROMPT_COMMAND="__warp_ps1${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+# <<< warp prompt marker <<<
