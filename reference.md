@@ -159,21 +159,32 @@ python3 -m pyftpdlib -w -p 21
 
 ## cli speedtest
 
-Pull a file from Cloudflare, should be close to line rate if POP nearby. Can pull up to around 4800000000 bytes (~4.8G)
+Pull a 2.5G file. Select a nearby server
 
 ```
-time curl "https://speed.cloudflare.com/__down?bytes=2500000000" -o /dev/null
+Sydney
+time curl -f -r 0-2499999999 https://lg-au-syd.oneprovider.net/10000mb.bin -o /dev/null
+
+Los Angeles
+time curl -f -r 0-2499999999 https://lg-us-lax.oneprovider.net/10000mb.bin -o /dev/null
+
+Frankfurt
+time curl -f -r 0-2499999999 https://lg-de-fra.oneprovider.net/10000mb.bin -o /dev/null
+```
+
+```
+time curl -f -r 0-2499999999 https://lg-us-lax.oneprovider.net/10000mb.bin -o /dev/null
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-100 2384M    0 2384M    0     0  98.2M      0 --:--:--  0:00:24 --:--:-- 97.5M
+100 2384M  100 2384M    0     0   114M      0  0:00:20  0:00:20 --:--:--  115M
 
-real    0m24.280s
-user    0m5.475s
-sys     0m8.632s
+real    0m20.824s
+user    0m3.014s
+sys     0m3.186s
 ```
 Total = ( bytes / bytes-to-megabits [125000] / real time )
 
-2500000000 / 125000 / 24.280 = 823.723229
+2500000000 / 125000 / 20.824 = 960.43 Mbits
 
 ## tar
 
